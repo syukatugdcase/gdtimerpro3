@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow"> <!-- 検索避け（リンクを知っている人のみにする） -->
+    <title>GD Timer Pro - グループディスカッション用タイマー</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&family=Roboto+Mono:wght@500;700&display=swap"
+        rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <h1 class="logo">GD Timer Pro</h1>
+            <div class="header-actions">
+                <button type="button" class="btn btn-outline" id="settingsToggleBtn">
+                    <i data-lucide="settings"></i> 設定を隠す / 表示
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Content Grid -->
+        <main class="main-content">
+            <!-- Left Column: Settings Panel -->
+            <aside class="settings-panel" id="settingsPanel">
+                <div class="panel-section">
+                    <h2 class="section-title"><i data-lucide="file-text"></i> 基本情報</h2>
+
+                    <div class="form-group">
+                        <label for="topicInput">お題</label>
+                        <textarea id="topicInput" rows="2" placeholder="グループディスカッションのお題を入力"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="genreSelect">ジャンル</label>
+                        <select id="genreSelect">
+                            <option value="sales">売上向上系</option>
+                            <option value="abstract">抽象系</option>
+                            <option value="public">公共系</option>
+                            <option value="other" selected>その他</option>
+                        </select>
+                        <p class="helper-text" style="margin-top:0.25rem;">選択するとセクション構成が自動設定されます</p>
+                    </div>
+                </div>
+
+                <div class="panel-section">
+                    <h2 class="section-title"><i data-lucide="clock"></i> 全体設定</h2>
+
+                    <div class="form-group" style="margin-bottom: 0.5rem;">
+                        <label for="totalDurationInput">全体時間 (分)</label>
+                        <div style="flex-direction: row; align-items: center; gap: 0.5rem; display: flex;">
+                            <input type="number" id="totalDurationInput" min="1" max="180" value="30" style="flex:1;">
+                            <span class="unit">分</span>
+                        </div>
+                    </div>
+
+                    <div class="form-group" style="margin-top: 0.5rem;">
+                        <label>アラーム音の種類</label>
+                        <select id="soundTypeSelect">
+                            <option value="beep">ピピピッ音</option>
+                            <option value="chime">チャイム（ベル音）</option>
+                            <option value="alert">アラート（警告音）</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group alarm-settings">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="alarmEnd" checked>
+                            <span>セクション終了時に音を鳴らす</span>
+                        </label>
+                        <div class="alarm-pre-setting"
+                            style="margin-left: 0; margin-top: 0.5rem; flex-direction: column; align-items: stretch; gap: 0.5rem;">
+                            <label class="checkbox-label" style="width: 100%;">
+                                <input type="checkbox" id="alarmPre">
+                                <span style="font-weight: 600;">セクション終了前に鳴らす</span>
+                            </label>
+
+                            <!-- Dynamic Alarm List -->
+                            <ul class="pre-alarm-list" id="preAlarmList">
+                                <!-- JS will populate list items here -->
+                            </ul>
+
+                            <button type="button" class="btn btn-secondary full-width" id="addPreAlarmBtn" disabled
+                                style="padding: 0.4rem; font-size: 0.8rem;">
+                                <i data-lucide="plus"></i> タイミングを追加
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel-section">
+                    <h2 class="section-title"><i data-lucide="list"></i> セクション構成</h2>
+                    <p class="helper-text">※時間は「分」単位です</p>
+
+                    <ul class="section-list" id="sectionList">
+                        <!-- JS generated items go here -->
+                    </ul>
+                    <button type="button" class="btn btn-secondary full-width" id="addSectionBtn">
+                        <i data-lucide="plus"></i> セクションを追加
+                    </button>
+
+                    <div class="total-duration-display">
+                        合計時間: <span id="totalDurationText">0</span> 分
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Right Column: Timer Display -->
+            <section class="timer-display-area">
+                <!-- Realtime & End Time Clock -->
+                <div class="clock-panel" id="clockPanel">
+                    <div class="clock-row">
+                        <span class="clock-label">現在時刻</span>
+                        <span class="clock-value" id="realtimeClock">00:00:00</span>
+                    </div>
+                    <div class="clock-divider"></div>
+                    <div class="clock-row">
+                        <span class="clock-label">終了予定</span>
+                        <span class="clock-value end-time" id="estimatedEndTime">00:00</span>
+                    </div>
+                </div>
+
+                <div class="topic-display" id="topicDisplay">
+                    <span class="genre-badge" id="genreBadge">その他</span>
+                    <h2 class="topic-text" id="topicTextDisplay">お題を入力してください</h2>
+                </div>
+
+                <!-- All Sections Timers Grid -->
+                <div class="sections-timer-container" id="sectionsTimerContainer">
+                    <!-- JS generated timer cards go here -->
+                </div>
+
+                <div class="timer-controls">
+                    <button type="button" class="btn-control play" id="playBtn">
+                        <i data-lucide="play"></i> START
+                    </button>
+                    <button type="button" class="btn-control pause" id="pauseBtn" style="display: none;">
+                        <i data-lucide="pause"></i> PAUSE
+                    </button>
+                    <button type="button" class="btn-control skip" id="nextBtn">
+                        <i data-lucide="skip-forward"></i> NEXT
+                    </button>
+                    <button type="button" class="btn-control reset" id="resetBtn">
+                        <i data-lucide="rotate-ccw"></i> RESET
+                    </button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>

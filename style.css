@@ -1,0 +1,758 @@
+/* Reset & Variables */
+:root {
+    /* Color Palette - Formal & Professional */
+    --primary-bg: #f8fafc;
+    --panel-bg: #ffffff;
+    --text-main: #0f172a;
+    --text-muted: #64748b;
+    --border-color: #e2e8f0;
+
+    --brand-primary: #1e293b;
+    --brand-primary-hover: #334155;
+    --brand-accent: #2563eb;
+
+    --timer-color: #0f172a;
+    --timer-color-warning: #ea580c;
+    --timer-color-danger: #ef4444;
+
+    --success: #10b981;
+    --danger: #ef4444;
+
+    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+    --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+
+    /* Typography */
+    --font-heading: 'Noto Sans JP', 'Inter', sans-serif;
+    --font-body: 'Noto Sans JP', 'Inter', sans-serif;
+    --font-mono: 'Roboto Mono', monospace;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-body);
+    background-color: var(--primary-bg);
+    color: var(--text-main);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Layout */
+.app-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Header */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    background-color: var(--panel-bg);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.logo {
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--brand-primary);
+    letter-spacing: -0.5px;
+}
+
+/* Buttons */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    font-family: var(--font-body);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: none;
+    outline: none;
+}
+
+.btn-outline {
+    background-color: transparent;
+    border: 1px solid var(--border-color);
+    color: var(--text-main);
+}
+
+.btn-outline:hover {
+    background-color: var(--primary-bg);
+    border-color: var(--text-muted);
+}
+
+.btn-secondary {
+    background-color: var(--primary-bg);
+    color: var(--brand-primary);
+    border: 1px dashed var(--border-color);
+}
+
+.btn-secondary:hover {
+    background-color: #e2e8f0;
+}
+
+.full-width {
+    width: 100%;
+}
+
+/* Main Content Grid */
+.main-content {
+    display: flex;
+    flex: 1;
+    overflow: hidden;
+}
+
+/* Settings Panel */
+.settings-panel {
+    width: 350px;
+    background-color: var(--panel-bg);
+    border-right: 1px solid var(--border-color);
+    overflow-y: auto;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    transition: transform 0.3s ease, width 0.3s ease, padding 0.3s ease;
+}
+
+.settings-panel.hidden {
+    transform: translateX(-100%);
+    width: 0;
+    padding: 0;
+    border: none;
+}
+
+/* Panel internals */
+.panel-section {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.section-title {
+    font-size: 0.875rem;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.section-title svg {
+    width: 16px;
+    height: 16px;
+}
+
+/* Forms */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+label {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--brand-primary);
+}
+
+input[type="text"],
+input[type="number"],
+input[type="time"],
+select,
+textarea {
+    width: 100%;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+    color: var(--text-main);
+    background-color: var(--panel-bg);
+    transition: border-color 0.2s;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--brand-accent);
+    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.1);
+}
+
+/* Checkboxes & Alarm Settings */
+.alarm-settings {
+    background-color: var(--primary-bg);
+    padding: 1rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-color);
+    gap: 0.75rem;
+}
+
+.checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    font-weight: 400;
+}
+
+.alarm-pre-setting {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.alarm-pre-setting input[type="number"] {
+    width: 60px;
+    padding: 0.25rem;
+}
+
+.pre-alarm-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    width: 100%;
+}
+
+.pre-alarm-item {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    background-color: var(--panel-bg);
+    border: 1px solid var(--border-color);
+    padding: 0.5rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.8rem;
+}
+
+.pre-alarm-item select {
+    padding: 0.25rem;
+    font-size: 0.8rem;
+    width: auto;
+    flex: 1;
+}
+
+.pre-alarm-item span {
+    color: var(--text-muted);
+}
+
+.pre-alarm-delete {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    padding: 0.25rem;
+    border-radius: var(--radius-sm);
+    margin-left: auto;
+}
+
+.pre-alarm-delete:hover {
+    background-color: #fee2e2;
+    color: var(--danger);
+}
+
+.pre-alarm-delete svg {
+    width: 14px;
+    height: 14px;
+}
+
+/* Section List */
+.section-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.helper-text {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    margin-top: -0.5rem;
+}
+
+.section-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem;
+    background-color: var(--panel-bg);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+}
+
+.section-item-inputs {
+    flex: 1;
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+.section-item-inputs input[type="text"] {
+    flex: 2;
+}
+
+.section-item-inputs input[type="number"] {
+    flex: 1;
+    min-width: 60px;
+}
+
+.section-delete {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    padding: 0.25rem;
+    border-radius: var(--radius-sm);
+}
+
+.section-delete:hover {
+    background-color: #fee2e2;
+    color: var(--danger);
+}
+
+.section-delete svg {
+    width: 16px;
+    height: 16px;
+}
+
+.total-duration-display {
+    font-weight: 600;
+    text-align: right;
+    font-size: 0.875rem;
+    color: var(--text-main);
+    padding: 0.5rem 0;
+}
+
+/* Timer Display Area (Right Column) */
+.timer-display-area {
+    flex: 1;
+    padding: 2rem 4rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: var(--primary-bg);
+    position: relative;
+    overflow-y: auto;
+}
+
+/* Clock Panel (Top Right) */
+.clock-panel {
+    position: absolute;
+    top: 1.5rem;
+    right: 2rem;
+    background: var(--panel-bg);
+    padding: 0.5rem 0.75rem;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    min-width: 120px;
+}
+
+.clock-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.clock-label {
+    font-size: 0.65rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.clock-value {
+    font-family: var(--font-mono);
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--brand-primary);
+    letter-spacing: 0.5px;
+}
+
+.clock-value.end-time {
+    color: var(--brand-accent);
+}
+
+.clock-divider {
+    width: 100%;
+    height: 1px;
+    background-color: var(--border-color);
+}
+
+/* Topic Header */
+.topic-display {
+    text-align: center;
+    width: 100%;
+    max-width: 800px;
+    margin-bottom: 1rem;
+    /* 2rem -> 1rem */
+    margin-top: 1rem;
+}
+
+.genre-badge {
+    display: inline-block;
+    padding: 0.2rem 0.5rem;
+    /* 縮小 */
+    background-color: var(--brand-primary);
+    color: white;
+    font-size: 0.7rem;
+    /* 縮小 */
+    font-weight: 700;
+    border-radius: 999px;
+    margin-bottom: 0.5rem;
+    /* 1rem -> 0.5rem */
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.topic-text {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    /* 2rem -> 1.5rem */
+    font-weight: 700;
+    line-height: 1.2;
+    /* 1.4 -> 1.2 */
+    color: var(--text-main);
+}
+
+/* All Sections Grid */
+.sections-timer-container {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    /* 1rem -> 0.5rem */
+    width: 100%;
+    max-width: 800px;
+    margin-bottom: 1.5rem;
+    /* 3rem -> 1.5rem */
+}
+
+.timer-card {
+    background-color: var(--panel-bg);
+    border: 2px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 0.75rem 1.5rem;
+    /* 縦幅を1.5rem -> 0.75rem に大幅縮小 */
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    /* 1rem -> 0.5rem */
+    transition: all 0.3s ease;
+    box-shadow: var(--shadow-sm);
+}
+
+.timer-card.active {
+    border-color: var(--brand-accent);
+    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.1);
+    /* 4px -> 2px */
+    transform: scale(1.01);
+    /* 1.02 -> 1.01 */
+}
+
+.timer-card.completed {
+    opacity: 0.6;
+    background-color: #f1f5f9;
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.card-title {
+    font-size: 1rem;
+    /* 1.25rem -> 1rem */
+    font-weight: 600;
+    color: var(--brand-primary);
+}
+
+.card-time {
+    font-family: var(--font-mono);
+    font-size: 1.75rem;
+    /* 2.5rem -> 1.75rem */
+    font-weight: 700;
+    color: var(--timer-color);
+    letter-spacing: -1px;
+    line-height: 1;
+}
+
+.timer-card.active .card-time.warning {
+    color: var(--timer-color-warning);
+}
+
+.timer-card.active .card-time.danger {
+    color: var(--timer-color-danger);
+    animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.8;
+    }
+
+    100% {
+        opacity: 1;
+    }
+}
+
+/* Custom Seek Bar (Drag handling) */
+.seek-bar-container {
+    width: 100%;
+    height: 16px;
+    /* クリックしやすいように少し高さを持たせる */
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    position: relative;
+    padding: 4px 0;
+    /* 上下の余白 */
+}
+
+.seek-track {
+    width: 100%;
+    height: 6px;
+    background: #e2e8f0;
+    border-radius: 999px;
+    position: relative;
+    overflow: hidden;
+    /* FillとThumbをはみ出させない/はみ出させる制御 */
+}
+
+/* 常に表示される非アクティブ時のトラック */
+.timer-card:not(.active) .seek-track {
+    background: #f1f5f9;
+}
+
+.seek-fill {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    background: var(--brand-accent);
+    width: var(--progress, 0%);
+    border-radius: 999px;
+    pointer-events: none;
+}
+
+.seek-thumb {
+    position: absolute;
+    top: 50%;
+    left: var(--progress, 0%);
+    width: 16px;
+    height: 16px;
+    background: var(--brand-accent);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    cursor: grab;
+    z-index: 2;
+    transition: transform 0.1s;
+}
+
+.seek-thumb:active {
+    cursor: grabbing;
+    transform: translate(-50%, -50%) scale(1.2);
+}
+
+/* Controls */
+.timer-controls {
+    display: flex;
+    gap: 1rem;
+    /* 1.5rem -> 1rem */
+    justify-content: center;
+    margin-bottom: 1rem;
+    /* 2rem -> 1rem */
+}
+
+.btn-control {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem;
+    /* 0.5rem -> 0.25rem */
+    width: 60px;
+    /* 80px -> 60px */
+    height: 60px;
+    /* 80px -> 60px */
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    font-family: var(--font-heading);
+    font-size: 0.65rem;
+    /* 0.75rem -> 0.65rem */
+    font-weight: 700;
+    letter-spacing: 1px;
+    transition: all 0.2s ease;
+    background-color: var(--panel-bg);
+    color: var(--brand-primary);
+    box-shadow: var(--shadow-md);
+    border: 1px solid var(--border-color);
+}
+
+.btn-control svg {
+    width: 24px;
+    height: 24px;
+}
+
+.btn-control:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+}
+
+.btn-control:active {
+    transform: translateY(0);
+}
+
+.btn-control.play {
+    background-color: var(--brand-primary);
+    color: white;
+    border-color: var(--brand-primary);
+}
+
+.btn-control.play:hover {
+    background-color: var(--brand-primary-hover);
+}
+
+.btn-control.pause {
+    background-color: #f1f5f9;
+    color: var(--brand-primary);
+}
+
+/* ========================================================================= */
+/* Mobile Responsive Adjustments                                             */
+/* ========================================================================= */
+@media (max-width: 768px) {
+    /* Header Adjustments */
+    .header {
+        padding: 0.75rem 1rem;
+    }
+    .logo {
+        font-size: 1.1rem;
+    }
+    .btn {
+        padding: 0.4rem 0.75rem;
+        font-size: 0.8rem;
+    }
+
+    /* Make main content relative for absolute overlay */
+    .main-content {
+        position: relative;
+    }
+
+    /* Display settings-panel over the timer screen on mobile */
+    .settings-panel {
+        position: absolute;
+        top: 0;
+        left: 0;
+        height: 100%;
+        width: 100%;
+        max-width: 100%;
+        z-index: 100;
+        background-color: var(--panel-bg);
+        box-shadow: var(--shadow-lg);
+        border-right: none;
+        transform: translateX(0); /* Make visible */
+        padding: 1rem; /* slightly less padding */
+    }
+
+    /* When hidden, slide it completely off screen */
+    .settings-panel.hidden {
+        transform: translateX(-100%);
+        width: 100%; /* Keep width for smooth transition */
+        padding: 1rem; /* Keep padding for smooth transition */
+    }
+
+    /* Timer Display Area padding adjustments */
+    .timer-display-area {
+        padding: 1rem;
+    }
+
+    /* Move clock panel to fit above the topic */
+    .clock-panel {
+        position: static;
+        flex-direction: row;
+        width: 100%;
+        justify-content: space-around;
+        margin-bottom: 1rem;
+        box-shadow: none;
+        border: none;
+        background: transparent;
+        padding: 0;
+    }
+
+    .clock-divider {
+        width: 1px;
+        height: auto;
+        background-color: var(--border-color);
+        margin: 0 1rem;
+    }
+
+    /* Topic adjusting for mobile */
+    .topic-display {
+        margin-top: 0;
+    }
+    .topic-text {
+        font-size: 1.25rem;
+    }
+
+    /* Timer cards scaling */
+    .card-title {
+        font-size: 0.9rem;
+    }
+    .card-time {
+        font-size: 1.5rem;
+    }
+    .timer-card {
+        padding: 0.75rem 1rem;
+    }
+
+    /* Re-size controls slightly for smaller screens */
+    .btn-control {
+        width: 50px;
+        height: 50px;
+        font-size: 0.6rem;
+    }
+    .btn-control svg {
+        width: 20px;
+        height: 20px;
+    }
+    .timer-controls {
+        gap: 0.75rem;
+    }
+}
